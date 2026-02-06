@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <style>
+        body { margin: 0; padding: 0; background-color: #1E1E1E; color: white; font-family: monospace; }
+        /* This textarea acts as our simple editor until you add Ace */
+        #simpleEditor {
+            width: 100%;
+            height: 100vh;
+            background-color: #1E1E1E;
+            color: #D4D4D4;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            outline: none;
+            resize: none;
+        }
+    </style>
+</head>
+<body>
+
+<textarea id="simpleEditor" spellcheck="false"><!DOCTYPE html>
+<html>
+<body>
+<h1>Hello World</h1>
+<p>This is my first mobile website!</p>
+</body>
+</html></textarea>
+
+<script>
+    // 1. Function to send code to Android when "Run" is clicked
+    function sendCodeToAndroid() {
+        var code = document.getElementById("simpleEditor").value;
+
+        if(window.AndroidInterface) {
+            window.AndroidInterface.sendCode(code);
+        } else {
+            console.log("Not running on Android.");
+        }
+    }
+
+    // 2. Function to insert symbols (called when you click { } < > buttons)
+    function insertSymbol(symbol) {
+        var input = document.getElementById("simpleEditor");
+        var start = input.selectionStart;
+        var end = input.selectionEnd;
+        var text = input.value;
+        var before = text.substring(0, start);
+        var after  = text.substring(end, text.length);
+
+        input.value = before + symbol + after;
+
+        // Move cursor after the symbol
+        input.selectionStart = input.selectionEnd = start + symbol.length;
+        input.focus();
+    }
+</script>
+
+</body>
+</html>

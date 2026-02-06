@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Code Editor</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background-color: #282a36;
+            /* Dracula bg */
+            color: #f8f8f2;
+            /* Light text */
+            font-family: monospace;
+        }
+
+        #editor {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background-color: #282a36;
+            color: #f8f8f2;
+            font-size: 16px;
+            padding: 10px;
+            box-sizing: border-box;
+            outline: none;
+            resize: none;
+        }
+
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #6272a4;
+            display: none;
+            /* Force hidden by default */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="loading">Initialize...</div>
+    <textarea id="editor" spellcheck="false" placeholder="Type here..."></textarea>
+
+    <script>
+        const editor = document.getElementById('editor');
+        const loading = document.getElementById('loading');
+
+        // Function for Android to call to set the code
+        function setCodeFromAndroid(code) {
+            editor.value = code;
+        }
+
+        // Function to send code changes back to Android
+        function sendCodeToAndroid() {
+            if (window.AndroidInterface && typeof window.AndroidInterface.sendCode === 'function') {
+                const currentCode = editor.value;
+                window.AndroidInterface.sendCode(currentCode);
+            }
+        }
+
+        // Listen for input and notify Android
+        editor.addEventListener('input', sendCodeToAndroid);
+    </script>
+</body>
+
+</html>
